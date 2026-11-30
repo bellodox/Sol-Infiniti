@@ -1,0 +1,17 @@
+SPACEXPANSE: SOL INFINITI 0.14.1
+
+1. Extract the entire ZIP into your game folder.
+2. Double-click Start.cmd.
+3. Select a detail preset and press Play.
+
+The cinematic planet transfer plays by default. Settings > Reduce visual motion turns it off. ON disables the star tunnel, planet zoom and arrival fade, but travel still works.
+
+The menu must appear before the game initializes graphics. Low is recommended for the first run on a device with a history of loading problems. The game adapts resolution during play. If the graphics initialization is interrupted, reload to get a lighter preset and a compatibility option. Compatibility graphics are slower and less detailed than hardware WebGL2.
+
+Start.cmd tries local OSG first, then opens solo if setup fails. Keep the console open in shared mode. For offline-only play open index.html directly.
+
+Updating: stop the old server, back up and retain .local-osg, then extract over the old files. Old Start-Local-OSG.cmd and Verify-Local-OSG.cmd are obsolete.
+
+Seasons: when every base site is taken or the field history is full, the epoch ends and a new season starts automatically after one hour (the old world is archived next to it in .local-osg). Set OSG_SEASON_GRACE_SEC to change the wait, or OSG_SEASON_AUTO=0 to start seasons by hand with node tools/new-season.mjs. Details in OPERATIONS.md.
+
+See CHANGELOG.md for what changed and what remains unverified. Actual Windows launcher execution, real OSG deployment and hardware GPU performance remain unverified.
