@@ -14,8 +14,8 @@ This file provides guidance to agents when working with code in this repository.
 - Keep the frozen replay oracle and golden manifests as independent expectations, not convenient values to regenerate: [oracle-log.mjs](tests/oracle-log.mjs:1).
 - Field retries retain one request ID, including across reload and history folding: [transact()](index.html:439), [fleetRequest()](osg-relay.mjs:255).
 - Poses/polls are transient; durable writes are serialized and ambiguous failures fence the store: [writeSerial()](osg-relay.mjs:254).
-- Terrain worker code is assembled from function source; dependency changes also affect its isolated scope: [makeTerrainWorker()](index.html:800).
-- Presence heartbeat must remain independent of rendering/hidden tabs: [index.html](index.html:994).
+- Terrain worker code is assembled from function source; dependency changes also affect its isolated scope: [makeTerrainWorker()](index.html:802).
+- Presence heartbeat must remain independent of rendering/hidden tabs: [index.html](index.html:996).
 - Version/protocol changes span the client, relay and release docs: [version.test.mjs](tests/version.test.mjs:5).
 - Fixture checks are not real OSG, Windows bootstrap, remote HTTPS or hardware-GPU acceptance: [real-osg-smoke.mjs](tests/real-osg-smoke.mjs:1).
 - Mode-specific guidance is local under the workspace-root SpeXcode rules directory; it is intentionally Git-ignored.
