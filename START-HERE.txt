@@ -1,30 +1,21 @@
-SpaceXpanse: Sol Infiniti 0.16.2 - player package
-====================================================
+SPACEXPANSE: SOL INFINITI 0.16.3 (working tree)
 
-Windows:
-1. Extract the entire ZIP.
-2. Double-click Start.cmd.
-3. Type the relay address you were given (it starts with https://) and press Enter. Type Q to quit.
-   If a file named relay.txt is in this folder, press Enter to use the address in it.
-4. The game opens in your browser. Press Play, then enter a callsign and the access key you were given.
+These instructions cover supported installation layouts, not a verified release archive. This checkout has no package builder or generated ZIP; a fresh Git clone omits the ignored relay modules and tests. See OPERATIONS.md, Distribution and validation limits.
 
-macOS:
-1. Extract the entire ZIP.
-2. Double-click Start.command. The first time, right-click it, choose Open, then Open again.
-3. Type the relay address and press Enter, as above.
+1. Extract the entire ZIP into your game folder.
+2. Windows: double-click Start.cmd. macOS: double-click Start.command (first time: right-click, Open). Linux: run `sh start.sh` in the folder. The relay on Linux and macOS needs Node.js 22 or 24 installed.
+3. Select a detail preset and press Play.
 
-Linux:
-1. Extract the entire ZIP.
-2. In a terminal in that folder run: sh start.sh
-3. Type the relay address and press Enter, as above.
+The cinematic planet transfer plays by default. Settings > Reduce visual motion turns it off. ON disables the star tunnel, planet zoom and arrival fade, but travel still works.
 
-Solo, offline: run Start.cmd --solo (Windows) or sh start.sh --solo (Linux and macOS), or open index.html and press Play.
-Any system: open index.html in a browser, press Play and enter the relay address and key.
+The menu must appear before the game initializes graphics. Low is recommended for the first run on a device with a history of loading problems. The game adapts resolution during play. If graphics initialization is interrupted, reload to get a lighter preset for that session and a compatibility option; your chosen preset stays saved unless you explicitly choose another. Successful preparation clears the unfinished-start flag. Shader polling allows up to three minutes per program and first-frame polling up to two minutes, not a guaranteed wall-clock startup time. Compatibility graphics are slower and less detailed than hardware WebGL2.
 
-To leave the game: Esc opens the menu, which has a Quit button.
+Start.cmd and start.sh check what is in the folder. Without any .mjs file it asks only for the relay address. With the relay files it offers: 1 relay and game here, 2 relay only, 3 play on another relay, 4 solo, 0 quit. Choices 1 and 2 ask for the gameplay settings (Enter keeps a value). If combined relay-and-game startup fails, solo opens; server-only mode reports the failure instead. Keep the console open while the relay runs. For offline-only play open index.html directly.
 
-These player-package instructions describe a game-only installation; the relay runs on the host's computer. This repository also has local server modules and does not contain a verified release ZIP.
+Updating: stop the old server, back up and retain .local-osg, then extract over the old files. Old Start-Local-OSG.cmd and Verify-Local-OSG.cmd are obsolete.
 
-Working-client note: Scan (F) and Descend (L) require orbital altitude 12 u or less. Fly closer after arrival. Esc opens Settings; Reduce visual motion OFF enables cinematic transfers.
+First flight: fly closer after arrival. Scan (F) and Descend (L) require orbital altitude 12 u or less. Esc opens the menu and Quit. Remote play requires the relay address, callsign and access key.
 
-The working client identifies as 0.16.2, but the local relay remains 0.16.1 and the release-consistency test fails. See README.md and CHANGELOG.md before distributing or updating a full installation.
+Seasons: when every base site is taken or the field history is full, the epoch ends and a new season starts automatically after one hour (the old world is archived next to it in .local-osg). Set OSG_SEASON_GRACE_SEC to change the wait, or OSG_SEASON_AUTO=0 to start seasons by hand after stopping the relay with node tools/new-season.mjs --confirm-stopped. Details in OPERATIONS.md.
+
+Client and local relay both identify as 0.16.3; exact-version consistency passes. See CHANGELOG.md and OPERATIONS.md for changes and check boundaries. Browser tests were not run for this documentation analysis. Actual Windows/macOS launcher execution, packaged contents, real OSG deployment, HTTPS and hardware GPU performance remain unverified.
