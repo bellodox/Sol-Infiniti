@@ -1,6 +1,6 @@
 # SpaceXpanse: Sol Infiniti
 
-### Multiplayer dogfights across the Solar System. Under 500 KB.
+### Multiplayer dogfights across the Solar System. One file under 500 KB.
 
 [![Sol Infiniti title screen: cloud-covered Earth against a starfield, with the Play button and flight controls in the foreground](screenshot1.png)](screenshot1.png)
 
