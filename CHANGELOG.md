@@ -1,5 +1,52 @@
 # Changelog
 
+Release entries preserve historical implementation and validation reports, not a fresh acceptance run. The current comparison is committed 0.14.1 at `7130e4265b45bf7d935edfffe0e698bd34e60d47` on branch 0.16 versus the uncommitted 0.16.1 working tree. Ignored runtime files have no exact tracked baseline here, so their current inspection does not prove a historical diff. The separate exe branch is not merged into this checkout.
+
+For this analysis the parent reports fresh Node 24.14.1 syntax checks of the relay, local launcher, launcher configuration and ZIP reader, and a passing 0.16.1 version test. Playthrough, security and platform outcomes below are historical reports, not checks rerun by this documentation task. Full fixture/browser/live-engine execution, actual Windows/macOS launch, packaged ZIP contents, real OSG migration, HTTPS and hardware rendering remain unverified. No packaging builder, ZIP or executable is available in this checkout; earlier packaging closeout claims (including the historical 0.14.1 closeout) do not establish artifact availability here. The player guide is a template, not a generated package.
+
+## 0.16.1
+
+Historical release report: fixes found by playing the whole loop on WebGL and on the Canvas fallback (orbit, descent, scan, sample, excavate, lens, upgrades, instruments, lift-off, travel to Mars and Europa). Protocol and rules unchanged.
+
+- **The ship could fly through a planet.** In orbit around a moon, the parent planet (for example the Earth seen from the Moon) is a solid-looking body inside the orbit zone, but nothing stopped the ship: in 0.16.0 a flight at the Earth from the Moon reached 2.1 units from its centre (radius 17). It is now solid (closest 18.2 in the test). The crosshair selection, G and the Canvas fallback now all use the place where the planet is drawn; 0.16.0 selected it at a different point and drew it three times too large on Canvas.
+- **Escape did nothing in Instruments**; you had to click "Return to flight". Escape and I now return to flight. The Instruments header still said "Solar Infinite".
+- Moons: messages say "moon" instead of "planet" ("Fly toward the moon to descend"), and the orbit task line says how close you have to be ("Fly within 60 units of the moon to scan or descend").
+- Help (K): removed two duplicate rows (G and F/X were listed twice), added M (sound), K (this help) and Esc (menu, settings, quit); "N / I" now reads "Navigation / instruments".
+- Fleet contacts in solo no longer show the multiplayer legend, a leftover "Presence update 2" and a Refresh button that does nothing.
+- `start.sh`: a `relay.txt` saved on Windows (CRLF line ends) was rejected as an invalid address. The address now reaches the browser through a small local page (`.play.html`) that forwards to `index.html#relay=…`, because some systems drop the `#…` part of a file address. Addresses may only contain the characters an https address needs. Checked in a real browser: the page forwards and the connect dialog shows the address.
+- Tests: `orbit-controls.py` flies into the parent planet from the Moon (fails on 0.16.0, passes now) and checks it is drawn where it is selected; `launcher.test.mjs` uses a CRLF `relay.txt` and an address with markup.
+- Checked and left as is: the relay rejects malformed and oversized requests, has connection timeouts and accepts only ASCII callsigns; dynamic HTML in the client only inserts fixed text, body names or escaped names. The "GPU stall due to ReadPixels" warnings come from test screenshots, not from the game.
+- Not verified: hardware GPU timing (the software renderer used here shows 200 to 750 ms long tasks during descent, which may be software rendering), Windows and macOS launchers on real machines.
+
+## 0.16.0
+
+Fixes to flight and the menus, and a launcher for Linux and macOS. Protocol and rules unchanged.
+
+- **Terrain flicker on the Canvas fallback (F, region changes).** The Canvas path emptied the terrain whenever the survey region changed and drew nothing until the new terrain arrived (about ten frames, measured). The 0.8.1 fix covered WebGL only. Canvas now keeps the old terrain, shifted to the new anchor, until the new one is built. New test `canvas-terrain.py` (no GPU, the full scan, sample and excavate flow, zero empty frames across region changes).
+- **N did not preselect the selected body.** The N key press was also typed into the destination list when it received focus, which jumped to "Neptune". N and the digit keys now cancel the key press. Test: `orbit-controls.py`.
+- **Moons.** They were never drawn on the Canvas fallback (a condition that could not be true). They are now drawn there too, smaller (base radius 1.4 to 3.2 units instead of 3 to 8), with perspective-dependent apparent size and a minimum visible draw size at distance. They are solid: the ship is pushed out of a moon instead of flying through it.
+- **Planets from a moon (historical 0.16.0 behavior).** The release described moving the Canvas parent planet to the selection point as a distant backdrop. This is superseded by 0.16.1: the parent planet is a solid orbital body, with rendering, selection, G guidance and collision using the same position; it is not merely an unenterable distant backdrop.
+- **Descend and Scan only near the planet** (within 60 units of its centre; the surface is at 28). Far away the buttons are disabled and L and F say so. Before, Descend from any distance in orbit started the entry.
+- **G in orbit turns the ship toward the selected body** (a moon, or the parent planet when at a moon); with nothing selected, toward the planet.
+- **Track shows its key.** The buttons read `Track · Y`, the help lists `Fire / track contacts  Z / Y`.
+- **Quit.** The menu (Esc) has a Quit button: it leaves the relay, stops flight and shows a closing screen (a page the browser did not open by script cannot always close itself, so it says to close the tab). `Start.cmd`, `start.sh` and the `start-local.mjs` menu have `0  Quit`, and the address prompt accepts Q.
+- **Linux and macOS.** `start.sh` (and `Start.command` for a double-click on macOS) does what `Start.cmd` does: no `.mjs` file means a player package that asks for the relay address; with the relay files a menu (relay and game, relay only, play on another relay, solo, quit); missing files are listed. The relay needs Node.js 22 or 24, which the script checks. The player layout includes both scripts; generated ZIP contents are not available for verification in this checkout.
+- Not reproduced: flying through the main planet in orbit. It is solid in the tests (a ship placed inside is pushed out; flying at it descends from 34 units). The cases that could be flown through were the parent planet on Canvas and the moons, both fixed. If it still happens, say at which body and view.
+- Not verified: `Start.cmd` on Windows, `start.sh` and `Start.command` on a real macOS (tested here with sh, bash and dash on Linux, with the browser opener disabled), the relay behind an HTTPS proxy, real OSG.
+
+## 0.15.0
+
+Naming, a launcher that looks at what is installed, and a separate player package. Protocol and rules unchanged.
+
+- **The gateway is now called the relay** everywhere from this release on: `osg-gateway.mjs` is `osg-relay.mjs`, messages, documentation, tests and the client text say relay. Entries below this one keep the old word as history. Upgrading an existing world: rename `.solar-field-gateway.json` to `.solar-field-relay.json` in the world folder (the relay says so if it finds the old name).
+- `Start.cmd` checks the folder. No `.mjs` file: it is a player package and only asks for the relay address (https, or plain http for localhost). Relay files and `index.html`: a menu with relay and game, relay only, play on another relay, solo. Relay files without `index.html`: relay only. Some but not all relay files: it lists the missing ones.
+- The launcher (`start-local.mjs`, logic in the new `launcher-config.mjs`) asks for the gameplay settings: port, local or public access, pilots online, join burst and per-minute limits, base sites per body, automatic seasons and their wait. Saved in `.local-osg/settings.json`. `--mode`, `--set name=value`, `--yes`, `--relay`, `--add-key NAME`, `--help`. `--add-key` creates a per-tester key in `.local-osg/keys.json` (the launcher now always passes this file to the relay).
+- Public mode (`listen=public`) accepts any Host and lets the downloaded page (file origin) call the relay; local mode stays loopback only. New relay setting `OSG_HOST` (IP address to listen on, default 127.0.0.1; loopback only in local test mode).
+- Client: `index.html#relay=ADDRESS` pre-fills the connect dialog and Play opens it. The address must pass the same check as the Base URL field; the key is never read from the address.
+- Historical packaging report: a shell builder produced full and player ZIPs of one version (the player layout excludes server modules). That builder and its output archives are absent from this checkout; this entry is not a reproducible current packaging command.
+- Tests: `launcher.test.mjs` (detection, settings and limits against the relay's own, command line, Start.cmd structure, `--add-key`, `OSG_HOST`, file-origin rules) and `relay-prefill.py` (real browser). A mistyped `--set` name is an error in every mode.
+- Not verified: `Start.cmd` and its PowerShell address check cannot run on this system (Linux). They are checked statically and by reading; run it once on Windows. The relay behind a real HTTPS proxy and the real OSG install with the new menu are also not run here.
+
 ## 0.14.1
 
 Fixes found in a review of the 0.14.0 compaction. Protocol and rules unchanged.

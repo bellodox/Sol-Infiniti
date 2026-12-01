@@ -1,0 +1,26 @@
+SpaceXpanse: Sol Infiniti @VERSION@ - player package
+====================================================
+
+Windows:
+1. Extract the entire ZIP.
+2. Double-click Start.cmd.
+3. Type the relay address you were given (it starts with https://) and press Enter. Type Q to quit.
+   If a file named relay.txt is in this folder, press Enter to use the address in it.
+4. The game opens in your browser. Press Play, then enter a callsign and the access key you were given.
+
+macOS:
+1. Extract the entire ZIP.
+2. Double-click Start.command. The first time, right-click it, choose Open, then Open again.
+3. Type the relay address and press Enter, as above.
+
+Linux:
+1. Extract the entire ZIP.
+2. In a terminal in that folder run: sh start.sh
+3. Type the relay address and press Enter, as above.
+
+Solo, offline: run Start.cmd --solo (Windows) or sh start.sh --solo (Linux and macOS), or open index.html and press Play.
+Any system: open index.html in a browser, press Play and enter the relay address and key.
+
+To leave the game: Esc opens the menu, which has a Quit button.
+
+This package contains the game only. It has no server files; the relay runs on the host's computer.
