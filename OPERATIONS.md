@@ -20,6 +20,12 @@ Gameplay settings (asked on the first relay start, saved in `.local-osg/settings
 
 Giving players access: send them the player package and the relay's `https://` address, or put the address in a file `relay.txt` next to `Start.cmd` before you send the package. Create one key per player with `Start.cmd --add-key NAME` (or `node start-local.mjs --add-key NAME`). The key is shown once. The master key printed at startup stays with you.
 
+## Upgrading an existing installation
+
+Stop the server and back up the world before replacing an installation. Preserve the world, access keys and material key, and update the browser client and server together. Older pre-0.15 worlds require a world-marker rename; check the migration guidance for the installed version before starting the replacement relay. If a history has been promoted to the paged format, rollback requires a pre-promotion backup. See the [release history](CHANGELOG.md) for version-specific context.
+
+For VPS deployments, use the pinned OmniSpatialGraph adapter and serve the page and relay through HTTPS. Public access mode does not provide TLS. Hosting requirements depend on player activity and world history; the configurable player limit is not a hardware sizing recommendation. See [relay startup and access](#starting-the-relay) and [distribution limits](#distribution-and-validation-limits).
+
 ## World capacity and seasons
 The shared world archives every sample and recovery as one event. Compaction bounds the live history window (see Known limits); only the archive safety limit, not that window size, ends a season. `OSG_MAX_EVENTS` (default 10,000,000) is only a safety limit: the relay warns at 90%, the HUD shows `WORLD nn% FULL` from 90%, and at the limit sampling and recovery are refused and the epoch ends.
 
@@ -59,7 +65,7 @@ The relay creates `.material-key` in the world directory on first start and neve
 
 ### Documentation and source map
 
-[README.md](README.md) covers play and deployment; [CHANGELOG.md](CHANGELOG.md) preserves release reports, not current acceptance; [AGENTS.md](AGENTS.md) is the agent entrypoint. The browser remains one offline-capable [index.html](index.html), with embedded styling, JavaScript, shaders, procedural geometry and audio. There is no root package manifest, build, lint, formatter or TypeScript configuration. Upstream engine commands are not game-repository build commands.
+[README.md](README.md) covers the game, offline play and invited multiplayer testing; [CHANGELOG.md](CHANGELOG.md) preserves release reports, not current acceptance; [AGENTS.md](AGENTS.md) is the agent entrypoint. The browser remains one offline-capable [index.html](index.html), with embedded styling, JavaScript, shaders, procedural geometry and audio. There is no root package manifest, build, lint, formatter or TypeScript configuration. Upstream engine commands are not game-repository build commands.
 
 | Area | Source and boundary |
 |---|---|
@@ -70,7 +76,7 @@ The relay creates `.material-key` in the world directory on first start and neve
 | Operator tools | [keys.mjs](tools/keys.mjs) manages tester keys; [new-season.mjs](tools/new-season.mjs) archives the stopped local world, not arbitrary VPS directories. |
 | Checks | [run-current.mjs](tests/run-current.mjs:6) selects fixture/browser/native checks; [CI](.github/workflows/ci.yml:10) references the ignored local test tree. See distribution limits below. |
 
-Game state belongs to the launcher's dedicated local runtime, not repository OSG memory. The [world marker guard](osg-relay.mjs:101) refuses an unmarked nonempty directory. Before upgrading a pre-0.15 world, stop and back it up, then rename the old world marker as described in [upgrade instructions](README.md#upgrade-an-existing-installation). This is unrelated to agent-memory initialization or migration.
+Game state belongs to the launcher's dedicated local runtime, not repository OSG memory. The [world marker guard](osg-relay.mjs:101) refuses an unmarked nonempty directory. Before upgrading a pre-0.15 world, stop and back it up, then follow the version-specific world-marker migration guidance; see [upgrade precautions](#upgrading-an-existing-installation). This is unrelated to agent-memory initialization or migration.
 
 ### State and interaction flows
 

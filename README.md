@@ -4,60 +4,62 @@
 
 [![Sol Infiniti title screen: cloud-covered Earth against a starfield, with the Play button and flight controls in the foreground](screenshot1.png)](screenshot1.png)
 
-Chase another pilot over a planet's surface, climb back into orbit, or follow them to the next world. Fight from the cockpit or a chase camera, manage your shields and hull, and return with a better ship for the rematch.
+Chase another pilot over a planet's surface, climb back into orbit, or follow them to the next world. Fly from the cockpit or a chase camera, manage your shields and hull, and make a surface run for the materials to upgrade your ship.
 
-**The whole browser game is one [index.html](index.html) file under 500 KB:** ships, planets, terrain, effects and sound. Download it once and fly offline, or connect to a server for player-versus-player combat. No game installation or separate asset downloads.
+Sol Infiniti is an experimental space-combat and exploration game. Its procedural planets, terrain, ships, effects and sound fit in a single [index.html](index.html) file under 500 KB. The browser game opens offline, with no installation or separate game assets to download. Multiplayer uses SpaceXpanse's [OmniSpatialGraph](https://github.com/bellodox/OmniSpatialGraph) as its shared-world engine and database.
 
-Multiplayer runs on **our [OmniSpatialGraph](https://github.com/bellodox/OmniSpatialGraph) multiplayer and database engine**, through a lightweight game relay. Your machine renders the action; the server handles shared play and stores world progress. That division keeps hosting resource requirements modest, without a server-side graphics workload.
-
-[Get into the fight](#start-playing) · [Flight & combat controls](#controls-and-first-loop) · [The engine behind it](#a-small-file-a-shared-solar-system) · [Where it came from](#a-garden-an-ocean-a-sky)
+[Start playing](#start-playing) · [Flight & combat controls](#controls-and-first-loop) · [Under the hood](#a-small-file-a-shared-solar-system) · [Origins](#a-garden-an-ocean-a-sky)
 
 ## Start playing
 
-### Coming soon: SpaceXpanse's hosted game
+<a id="coming-soon-spacexpanses-hosted-game"></a>
+**Version 0.16.3 · Experimental prototype**
 
-**SpaceXpanse's hosted game at [sol.games.spacexpanse.org](https://sol.games.spacexpanse.org) will be published soon.** It is not publicly available yet.
+- **Available now:** offline browser play—download the game and fly solo.
+- **Coming soon:** SpaceXpanse's hosted game at [sol.games.spacexpanse.org](https://sol.games.spacexpanse.org). It is not publicly available yet.
+- **After testing:** the server-side software will be published for self-hosting.
 
-The server-side software will be published after testing, so you can host your own fleet later.
+<a id="fly-offline-too"></a>
+### Fly offline
 
-**Release 0.16.3 · Experimental prototype.** Fly offline now; public hosted multiplayer is coming soon.
+1. Download [index.html](index.html) and save the file itself, rather than the repository's file-view page.
+2. Open the saved file in your browser, choose a detail preset and select **Play**.
+3. Try the flight controls, choose a rocky world and follow the [surface-run guide](#between-fights-recover-supplies) to find your first deposit.
 
-### Invited multiplayer testing — bring your callsign
+No account or server is needed. Solo progress is stored in your browser, separately from your multiplayer pilot; keep the same browser and file location to return to it. If browser storage is unavailable, progress lasts only for the session. Hardware-accelerated WebGL2 is recommended, with a Canvas compatibility mode available.
 
-If you're invited to a multiplayer test, ask the host for the server's **HTTPS address** and your **access key**. Open the game, choose **Multiplayer**, and enter the address, key and callsign. Find another pilot, pick up a contact, and make the first pass count.
+<a id="invited-multiplayer-testing--bring-your-callsign"></a>
+### Invited multiplayer testing
 
-If you have the launchers, Windows players can double-click [Start.cmd](Start.cmd); Linux and macOS players can run `sh start.sh` using [start.sh](start.sh). They can fill in the server address for you. Empty address input in a player-only installation starts solo instead. Plain HTTP connections are accepted only for localhost.
+If you have a test invitation, use the game file or player package supplied by your host. Choose **Multiplayer**, then enter the host's **HTTPS server address**, your **access key** and a **callsign**. Invitations are for arranged tests, not general public access.
 
-### Fly offline, too
+If your package includes launchers, Windows players can use [Start.cmd](Start.cmd); Linux and macOS players can use [start.sh](start.sh). These can prefill the server address. Leaving it empty in a player-only installation starts solo instead. Plain HTTP is accepted only for localhost.
 
-1. Download [index.html](index.html) and open the saved file in your browser.
-2. Choose a detail preset and select **Play**.
-3. Get a feel for the ship, explore a rocky world, and try the pulse cannon against defense drones near resolved deposits.
+<a id="win-the-exchange-keep-yourself-in-the-fight"></a>
+## Explore, resupply, return to the fight
 
-Solo works offline, without an account or server. Progress stays in your browser, separately from your multiplayer pilot. Keep the same browser and file location to return to your save. Hardware-accelerated WebGL2 is recommended; a Canvas compatibility mode is available too.
+**Fight other pilots.** Fleet contacts show who is around, and tracking helps you turn toward a nearby opponent. Use thrust, boost and braking to line up a shot. Lose your ship and you respawn in another orbit with your discoveries retained.
 
-## Win the exchange. Keep yourself in the fight.
+**Survey procedural worlds.** Travel between planets and moons, descend over rocky terrain and follow survey signals to deposits. Solo defense drones guard resolved deposits, giving you something to fight while learning to fly offline.
 
-**Fight other pilots.** Fleet contacts show who is around; tracking helps turn you toward a nearby opponent. Thrust, boost and braking put the ship where you need it. Keep the target in your sights and fire. Lose your ship and you respawn in another orbit with your discoveries retained.
+**Repair and upgrade.** Deposits replenish fuel, shields and hull; recovered materials pay for scanner, armor and cannon upgrades. Exploration gives you supplies and equipment for the next engagement.
 
-**Refuel, repair and upgrade.** Surface deposits replenish fuel, shields and hull; materials pay for ship upgrades. Descend, scan, sample and excavate, then return to combat better supplied. The quiet moments have a purpose: prepare for the next pilot who appears on your contacts panel.
+**Build a foothold.** Claim a limited harvester site, collect the materials it stores while you're away, or contribute to a shared outpost. Base safe zones prevent both incoming hits and weapon fire. Multiplayer seasons archive the old world and begin again with new pilots.
 
-**Build a foothold.** Claim a limited harvester site, collect the materials it stores while you're away, or contribute to a shared outpost. Bases provide safe zones: ships cannot be hit and weapons cannot be fired there. Seasons eventually archive the world and start the contest again.
-
-Fly in orbit or above planetary terrain. Swap between cockpit and chase views. Choose another world when you want a change of battleground. Distances are compressed and transfers accelerated—this is a dogfight playground, not a precision orbital simulator.
+Distances are compressed and transfers accelerated. This is a space-combat playground, not a precision orbital simulator.
 
 ## Controls and first loop
 
 ### Your first dogfight
 
 1. **Find a contact.** In multiplayer, open fleet contacts with **C**. Use **Y** to track a nearby opponent and turn toward it.
-2. **Fly the engagement.** **WASD** and **Q/E** maneuver, **Shift** boosts and **Space** brakes. Keep the target in your crosshair; tracking doesn't do the shooting for you.
-3. **Fire with Z.** Watch shield and hull while trading shots. Base safe zones disable combat.
-4. **Go again.** A lost ship respawns in a different orbit. Need supplies or upgrade materials? Make a surface run between fights.
+2. **Fly the engagement.** **WASD** and **Q/E** maneuver, **Shift** boosts and **Space** brakes. Keep the target in your crosshair; tracking does not aim or fire for you.
+3. **Fire with Z.** Watch your shield and hull while trading shots. Base safe zones disable combat.
+4. **Resupply when needed.** Make a surface run for repairs and upgrade materials before the next fight.
 
 ### Between fights: recover supplies
 
-Choose a rocky body or moon with **N**. Fly closer until displayed altitude is **12 u or less**, aim at the body and press **F** to scan, then **L** to descend. After the approach finishes, follow the signal with **G** or fly it yourself. Use **F** for progressively closer sweeps and the final sample. Brake, hold low and slow over the deposit, then **X** excavates. Clear or draw away any solo defense drones first. **L** takes you back to orbit.
+Choose a rocky body or moon with **N**. Fly closer until displayed altitude is **12 u or less**, aim at the body and press **F** to scan, then **L** to descend. After the approach finishes, follow the signal with **G** or fly it yourself. Use **F** for progressively closer sweeps and the final sample. Brake and hold low and slow over the deposit, then press **X** to excavate. Clear or draw away any solo defense drones first. **L** takes you back to orbit.
 
 | Action | Control |
 |---|---|
@@ -75,35 +77,35 @@ Choose a rocky body or moon with **N**. Fly closer until displayed altitude is *
 
 Hold the crosshair on a moon or parent planet to select it; **G** turns toward that target and **N** preselects it for transfer. Touch controls are also available. Press **K** for the complete in-game controls.
 
-**Want the cinematic transfer?** Leave **Reduce visual motion OFF** in Menu → Settings for the star tunnel, departure/approach zoom and arrival fade. Turn it ON to suppress those effects without preventing travel. Your explicit choice is saved; the default is OFF, including on devices with a system reduced-motion preference.
-
-## A small file. A shared Solar System.
-
-The browser game is **under 500 KB, in a single [index.html](index.html)**. Its scenery, ship geometry, shaders and audio are generated by code rather than fetched as a library of asset downloads. The screenshot on this page is just that—a screenshot, not a game dependency.
-
-For multiplayer, **OmniSpatialGraph is both the shared-world engine and the database**. The lightweight game relay handles player commands and connects them to persistent storage. Rendering stays on each player's machine, so hosting has no graphics workload. That keeps the server side lean while discoveries, upgrades, bases and shared resources survive beyond a single fight.
-
-The small download is not a promise that 3D rendering costs nothing: your browser still needs to draw the world. Start with a lower detail preset if your device struggles, then turn it up when you're comfortable.
+In **Menu → Settings**, **Reduce visual motion** suppresses the star tunnel, departure/approach zoom and arrival fade without preventing travel. The default is OFF, including on devices with a system reduced-motion preference; your explicit choice is saved.
 
 ## Graphics startup
 
-Choose **Low**, **Medium** or **High** in the menu. If an earlier start was interrupted, the game tries a lighter preset for that session without overwriting your preference. A compatibility fallback tells you why it was used. Graphics preparation can take time on some devices; if it stalls, reload and try Low. For technical troubleshooting, see the [operator and development guide](OPERATIONS.md#state-and-interaction-flows).
+Choose **Low**, **Medium** or **High** in the menu. Start with Low if your device struggles. If an earlier start was interrupted, the game tries a lighter preset for that session without overwriting your preference. A compatibility fallback reports why it was used.
 
-## Host a fleet
+Graphics preparation can take time on some devices. If it stalls, reload and try Low. See [graphics startup and recovery](OPERATIONS.md#state-and-interaction-flows) for technical details.
 
-**The server-side software will be published after testing.** Self-hosting is not yet a publicly available play route. SpaceXpanse's hosted game will be published soon; once available, you won't need to install a server to join. Technical administration and deployment notes are kept in the [operator guide](OPERATIONS.md#starting-the-relay).
+## A small file. A shared Solar System.
 
-## Upgrade an existing installation
+The single-file browser architecture is deliberate: procedural geometry, shaders and synthesized audio replace a library of downloaded assets, so the saved game can run offline. The screenshot above is not a runtime dependency. A small download does not imply low rendering cost; your browser still has to draw the world.
 
-Stop the server and **back up the world before updating**. Keep the world, access keys and material key; update client and server together. Older pre-0.15 installations need the world-marker rename, and promoted histories require a pre-promotion backup for rollback. See the [release notes](CHANGELOG.md) and [upgrade guidance](OPERATIONS.md#architecture-and-development) before replacing an existing installation.
+For multiplayer, **OmniSpatialGraph is both the shared-world engine and the database**. A lightweight game relay handles player commands and persistent discoveries, upgrades, bases and shared resources. Rendering stays on each player's machine; the relay has no renderer or continuous flight simulation. This is an architectural split, not a claim about tested player capacity or hardware requirements.
 
-## VPS
+<a id="host-a-fleet"></a>
+<a id="upgrade-an-existing-installation"></a>
+<a id="vps"></a>
+<a id="automatic-seasons"></a>
+### Hosting and development
 
-Run a dedicated game world with the pinned OmniSpatialGraph adapter and serve the page and server through HTTPS. Public access mode does not supply TLS by itself. For deployment details and access settings, use the [operator guide](OPERATIONS.md). Hosting resource use depends on player activity and world history; the configurable player limit is not a hardware sizing recommendation.
+Technical instructions are collected in [OPERATIONS.md](OPERATIONS.md), rather than being prerequisites for offline play:
 
-## Automatic seasons
+- [Relay startup, HTTPS deployment and player access](OPERATIONS.md#starting-the-relay)
+- [Installation upgrades and backup precautions](OPERATIONS.md#upgrading-an-existing-installation)
+- [World capacity and automatic seasons](OPERATIONS.md#world-capacity-and-seasons)
+- [Architecture, source map and development checks](OPERATIONS.md#architecture-and-development)
+- [Distribution and validation limits](OPERATIONS.md#distribution-and-validation-limits), including server and test files absent from a fresh clone
 
-When every base site is claimed—or the world's archive safety limit is reached—the season ends. The default is a one-hour pause, then the old world is archived and a new contest begins. Old pilots don't carry into the new season. Hosts can adjust or disable automatic seasons in the [season settings](OPERATIONS.md#world-capacity-and-seasons).
+See the [changelog](CHANGELOG.md) for release history.
 
 ## A garden, an ocean, a sky
 
@@ -117,6 +119,4 @@ Sol Infiniti takes that family of experiments toward multiplayer space combat, u
 
 ### The real Solar System, loosely translated
 
-Orbital references include [JPL approximate planet positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html), [NASA Vesta](https://science.nasa.gov/solar-system/asteroids/4-vesta/) and the [JPL small-body database](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html). Planetary models and orbital phases are illustrative approximations—not navigation data for your actual spacecraft.
-
-Building on the experiment? The [architecture, source map and developer checks](OPERATIONS.md#architecture-and-development) are kept separately so this page can stay about flying.
+Orbital references include [JPL approximate planet positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html), [NASA Vesta](https://science.nasa.gov/solar-system/asteroids/4-vesta/) and the [JPL small-body database](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html). Planetary models and orbital phases are illustrative approximations, not navigation data.
